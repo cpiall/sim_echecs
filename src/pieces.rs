@@ -4,33 +4,35 @@ pub enum Sortepiece {
     Tour, 
     Cavalier, 
     Fou, 
-    Pion
+    Pion, 
+    None
 }
 
 pub enum Couleur {
     Blanc, 
-    Noir
+    Noir, 
+    None
 }
 
-pub enum Piece {
-    Present {couleur : Couleur, sorte : Sortepiece}, 
-    None
+pub struct Piece {
+    couleur : Couleur,
+    sorte : Sortepiece 
 }
 
 pub fn correspondance (piece : Piece) -> &'static str {
     match piece {
-        Piece::Present {couleur : Couleur::Blanc, sorte : Sortepiece::Roi} => "RB", 
-        Piece::Present {couleur : Couleur::Blanc, sorte : Sortepiece::Dame} => "DB", 
-        Piece::Present {couleur : Couleur::Blanc, sorte : Sortepiece::Tour} => "TB", 
-        Piece::Present {couleur : Couleur::Blanc, sorte : Sortepiece::Cavalier} => "CB", 
-        Piece::Present {couleur : Couleur::Blanc, sorte : Sortepiece::Fou} => "FB", 
-        Piece::Present {couleur : Couleur::Blanc, sorte : Sortepiece::Pion} => "PB", 
-        Piece::Present {couleur : Couleur::Noir, sorte : Sortepiece::Roi} => "RN", 
-        Piece::Present {couleur : Couleur::Noir, sorte : Sortepiece::Dame} => "DN", 
-        Piece::Present {couleur : Couleur::Noir, sorte : Sortepiece::Tour} => "TN", 
-        Piece::Present {couleur : Couleur::Noir, sorte : Sortepiece::Cavalier} => "CN", 
-        Piece::Present {couleur : Couleur::Noir, sorte : Sortepiece::Fou} => "FN", 
-        Piece::Present {couleur : Couleur::Noir, sorte : Sortepiece::Pion} => "PB", 
-        Piece::None => "  "
+        Piece {couleur : Couleur::Blanc, sorte : Sortepiece::Roi} => "RB", 
+        Piece {couleur : Couleur::Blanc, sorte : Sortepiece::Dame} => "DB", 
+        Piece {couleur : Couleur::Blanc, sorte : Sortepiece::Tour} => "TB", 
+        Piece {couleur : Couleur::Blanc, sorte : Sortepiece::Cavalier} => "CB", 
+        Piece {couleur : Couleur::Blanc, sorte : Sortepiece::Fou} => "FB", 
+        Piece {couleur : Couleur::Blanc, sorte : Sortepiece::Pion} => "PB", 
+        Piece {couleur : Couleur::Noir, sorte : Sortepiece::Roi} => "RN", 
+        Piece {couleur : Couleur::Noir, sorte : Sortepiece::Dame} => "DN", 
+        Piece {couleur : Couleur::Noir, sorte : Sortepiece::Tour} => "TN", 
+        Piece {couleur : Couleur::Noir, sorte : Sortepiece::Cavalier} => "CN", 
+        Piece {couleur : Couleur::Noir, sorte : Sortepiece::Fou} => "FN", 
+        Piece {couleur : Couleur::Noir, sorte : Sortepiece::Pion} => "PB", 
+        Piece {couleur , sorte } => "  "
     }
 }

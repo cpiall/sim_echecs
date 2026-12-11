@@ -1,4 +1,4 @@
     Checking echecs v0.1.0 (C:\Users\cleme\cours-info\rust\sim_echecs)
-error: could not compile `echecs` (bin "echecs" test) due to 4 previous errors; 2 warnings emitted
+error: could not compile `echecs` (bin "echecs") due to 17 previous errors; 4 warnings emitted
 warning: build failed, waiting for other jobs to finish...
-error: could not compile `echecs` (bin "echecs") due to 4 previous errors; 2 warnings emitted
+error: could not compile `echecs` (bin "echecs" test) due to 17 previous errors; 4 warnings emitted
