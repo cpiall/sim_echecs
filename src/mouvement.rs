@@ -1,4 +1,3 @@
-use std::num::NonZeroI32;
 
 use crate::{
     pieces::{Couleur, Piece, SortePiece},
