@@ -1,38 +1,39 @@
-pub enum Sortepiece {
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum SortePiece {
     Roi, 
     Dame, 
     Tour, 
     Cavalier, 
     Fou, 
-    Pion, 
-    None
+    Pion
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Couleur {
     Blanc, 
-    Noir, 
-    None
+    Noir
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
 pub struct Piece {
-    couleur : Couleur,
-    sorte : Sortepiece 
+    pub couleur : Couleur,
+    pub sorte : SortePiece 
 }
 
-pub fn correspondance (piece : Piece) -> &'static str {
+pub fn correspondance (piece : Option<Piece>) -> &'static str {
     match piece {
-        Piece {couleur : Couleur::Blanc, sorte : Sortepiece::Roi} => "RB", 
-        Piece {couleur : Couleur::Blanc, sorte : Sortepiece::Dame} => "DB", 
-        Piece {couleur : Couleur::Blanc, sorte : Sortepiece::Tour} => "TB", 
-        Piece {couleur : Couleur::Blanc, sorte : Sortepiece::Cavalier} => "CB", 
-        Piece {couleur : Couleur::Blanc, sorte : Sortepiece::Fou} => "FB", 
-        Piece {couleur : Couleur::Blanc, sorte : Sortepiece::Pion} => "PB", 
-        Piece {couleur : Couleur::Noir, sorte : Sortepiece::Roi} => "RN", 
-        Piece {couleur : Couleur::Noir, sorte : Sortepiece::Dame} => "DN", 
-        Piece {couleur : Couleur::Noir, sorte : Sortepiece::Tour} => "TN", 
-        Piece {couleur : Couleur::Noir, sorte : Sortepiece::Cavalier} => "CN", 
-        Piece {couleur : Couleur::Noir, sorte : Sortepiece::Fou} => "FN", 
-        Piece {couleur : Couleur::Noir, sorte : Sortepiece::Pion} => "PB", 
-        Piece {couleur , sorte } => "  "
+        Some(Piece {couleur : Couleur::Blanc, sorte : SortePiece::Roi}) => "RB", 
+        Some(Piece {couleur : Couleur::Blanc, sorte : SortePiece::Dame}) => "DB", 
+        Some(Piece {couleur : Couleur::Blanc, sorte : SortePiece::Tour}) => "TB", 
+        Some(Piece {couleur : Couleur::Blanc, sorte : SortePiece::Cavalier}) => "CB", 
+        Some(Piece {couleur : Couleur::Blanc, sorte : SortePiece::Fou}) => "FB", 
+        Some(Piece {couleur : Couleur::Blanc, sorte : SortePiece::Pion}) => "PB", 
+        Some(Piece {couleur : Couleur::Noir, sorte : SortePiece::Roi}) => "RN", 
+        Some(Piece {couleur : Couleur::Noir, sorte : SortePiece::Dame}) => "DN", 
+        Some(Piece {couleur : Couleur::Noir, sorte : SortePiece::Tour}) => "TN", 
+        Some(Piece {couleur : Couleur::Noir, sorte : SortePiece::Cavalier}) => "CN", 
+        Some(Piece {couleur : Couleur::Noir, sorte : SortePiece::Fou}) => "FN", 
+        Some(Piece {couleur : Couleur::Noir, sorte : SortePiece::Pion}) => "PB",
+        None => "  ", 
     }
 }
