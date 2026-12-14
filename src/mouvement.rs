@@ -1,10 +1,9 @@
 
 use crate::{
-    pieces::{Couleur, Piece, SortePiece},
-    plateau::Plateau,
+    pieces::{Couleur, Piece, SortePiece}, plateau::{Plateau, affichage},
 };
 
-#[derive(PartialEq, Eq)]
+#[derive(PartialEq, Eq, Debug)]
 pub enum Roque {
     PetitRoqueBlanc,
     GrandRoqueBlanc,
@@ -12,7 +11,7 @@ pub enum Roque {
     GrandRoqueNoir,
 }
 
-#[derive(PartialEq, Eq)]
+#[derive(PartialEq, Eq, Debug)]
 pub struct Mouvement {
     pub piece: Piece,
     pub case_depart: (i32, i32),
@@ -40,7 +39,7 @@ pub fn mouvements_possibles_piece(piece: Piece, position: (i32, i32), plat: &Pla
     if piece.sorte == SortePiece::Pion {
         if i != 7 && i != 0 {
             //Avancer
-            if plat.board[(i as i32 + joueur) as usize][j as usize] == None {
+            if plat.case(i+1,j) == None {
                 if (joueur == 1 && i != 6) || (joueur == -1 && i != 1) {
                     mouvements_possibles.push(Mouvement {
                         piece,
@@ -52,45 +51,25 @@ pub fn mouvements_possibles_piece(piece: Piece, position: (i32, i32), plat: &Pla
                         capture: None,
                     })
                 } else {
-                    mouvements_possibles.push(Mouvement {
-                        piece,
-                        case_depart: (i, j),
-                        case_arrivee: (i + joueur, j),
-                        prise_en_passant: None,
-                        promotion: Some(SortePiece::Dame),
-                        roque: None,
-                        capture: None, 
-                    });
-                    mouvements_possibles.push(Mouvement {
-                        piece,
-                        case_depart: (i, j),
-                        case_arrivee: (i + joueur, j),
-                        prise_en_passant: None,
-                        promotion: Some(SortePiece::Tour),
-                        roque: None,
-                        capture: None, 
-                    });
-                    mouvements_possibles.push(Mouvement {
-                        piece,
-                        case_depart: (i, j),
-                        case_arrivee: (i + joueur, j),
-                        prise_en_passant: None,
-                        promotion: Some(SortePiece::Fou),
-                        roque: None,
-                        capture: None
-                    });
-                    mouvements_possibles.push(Mouvement {
-                        piece,
-                        case_depart: (i, j),
-                        case_arrivee: (i + joueur, j),
-                        prise_en_passant: None,
-                        promotion: Some(SortePiece::Cavalier),
-                        roque: None,
-                        capture: None, 
-                    })
+                    mouvements_possibles
+                    .extend([SortePiece::Cavalier, SortePiece::Dame, SortePiece::Tour, SortePiece::Fou]
+                        .map(|x:SortePiece| 
+                            Mouvement {
+                                piece,
+                                case_depart: (i, j),
+                                case_arrivee: (i + joueur, j),
+                                prise_en_passant: None,
+                                promotion: Some(x),
+                                roque: None,
+                                capture: None, 
+                            }
+                        )
+                    )
                 };
-                if (i == 1 && plat.board[3][j as usize] == None) || (i == 6 && plat.board[4][j as usize] == None) {
-                    mouvements_possibles.push(Mouvement {
+                
+                if (i == 1 && plat.case(3,j) == None) || (i == 6 && plat.case(4,j) == None) {
+                    mouvements_possibles.push(
+                        Mouvement {
                         piece,
                         case_depart: (i, j),
                         case_arrivee: (i + 2 * joueur, j),
@@ -98,46 +77,25 @@ pub fn mouvements_possibles_piece(piece: Piece, position: (i32, i32), plat: &Pla
                         promotion: None,
                         roque: None,
                         capture: None,
-                    })
+                        }
+                    )
                 }
             }
         }
     }
     else if piece.sorte == SortePiece::Cavalier {
-        for x in [-1,1] { 
-            for y in [-2,2] {
-                if existence_case(i+x, j+y) && 
-                match plat.board[(i+x) as usize][(j+y) as usize] {
-                                    None => true,
-                                    Some(p) => piece.couleur != p.couleur
-                                }
-                {
-                    mouvements_possibles.push(Mouvement {
-                        piece,
-                        case_depart: (i, j),
-                        case_arrivee: (i+x,j+y),
-                        prise_en_passant: None,
-                        promotion: None,
-                        roque: None,
-                        capture: plat.board[(i+x) as usize][(j+y) as usize],
-                    })
-                };
-                if existence_case(i+y, j+x) &&
-                match plat.board[(i+y) as usize][(j+x) as usize] {
-                                    None => true,
-                                    Some(p) => piece.couleur != p.couleur
-                                }
-                    {mouvements_possibles.push(Mouvement {
-                        piece,
-                        case_depart: (i, j),
-                        case_arrivee: (i+y,j+x),
-                        prise_en_passant: None,
-                        promotion: None,
-                        roque: None,
-                        capture: plat.board[(i+y) as usize][(j+x) as usize],
-                    })
-                }
-            }
+        for (x,y) in [(1,2), (1,-2), (-1,2), (-1,-2), (2,1), (2,-1), (-2,1), (-2,-1)] {
+            if plat.case_acc (i+x,j+y,piece.couleur) {
+                mouvements_possibles.push(Mouvement {
+                    piece,
+                    case_depart: (i, j),
+                    case_arrivee: (i+x,j+y),
+                    prise_en_passant: None,
+                    promotion: None,
+                    roque: None,
+                    capture: plat.case(i+x,j+y),
+                })
+            };
         }
     }
 }
@@ -149,12 +107,12 @@ pub fn mouvements_possibles(plat: &Plateau) -> Vec<Mouvement> {
     } else {
         -1
     };
-    for i in 0..8 {
-        for j in 0..8 {
-            if plat.board[i][j] != None {
-                let piece = plat.board[i][j].unwrap() ;
+    for i in 0..8i32 {
+        for j in 0..8i32 {
+            if plat.case(i,j) != None {
+                let piece = plat.case(i,j).unwrap() ;
                     if piece.couleur == plat.joueur {
-                        mouvements_possibles_piece(piece, (i as i32, j as i32), plat, &mut mouvements_possibles);
+                        mouvements_possibles_piece(piece, (i,j), plat, &mut mouvements_possibles);
                     }
                 }
             }
@@ -165,7 +123,7 @@ pub fn mouvements_possibles(plat: &Plateau) -> Vec<Mouvement> {
 
 pub fn nombre_etats_possibles (n : i32, plat: &mut Plateau) -> i32 {
     match n {
-        0 => 1, 
+        0 => {affichage(plat); 1}, 
         l => {let mut compteur = 0;
                     let mouvements_possible = mouvements_possibles(plat); 
                     if mouvements_possible.len()==0 {compteur = compteur + 1};
@@ -176,5 +134,5 @@ pub fn nombre_etats_possibles (n : i32, plat: &mut Plateau) -> i32 {
                         }
                     compteur
                     } 
-                }
+    }
 }

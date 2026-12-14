@@ -2,6 +2,7 @@ use crate::pieces::correspondance;
 use crate::pieces::{Couleur, SortePiece, Piece};
 use crate::mouvement::{Mouvement};
 
+#[derive(Debug)]
 pub struct Plateau {
 pub board : [[Option <Piece>; 8]; 8], 
 pub joueur : Couleur,
@@ -90,6 +91,20 @@ impl Plateau {
             // TODO : roque, prise en passant, echec et nb de coups depuis la derniere prise
         }
     }
+
+    pub fn case (&self, i:i32, j:i32) -> Option<Piece>{
+        if i<0 || i>7 || j<0 || j>7 {None}
+        else {self.board[i as usize][j as usize]}
+    }
+
+    pub fn case_acc (&self, i:i32, j:i32, joueur : Couleur) -> bool {
+        i>=0 && i<=7 && j>=0 && j<=7
+        && 
+        match self.case(i,j) {
+            None => true, 
+            Some(x) => x.couleur != joueur
+        }
+    }
 }
 
 pub fn affichage (plat :  &Plateau) {
@@ -117,6 +132,6 @@ pub fn affichage (plat :  &Plateau) {
         println!(" |      ||||||||      ||||||||      ||||||||      ||||||||");
         println!(" |  {x0}  |||{x1}|||  {x2}  |||{x3}|||  {x4}  |||{x5}|||  {x6}  |||{x7}|||",);
         println!(" |______||||||||______||||||||______||||||||______||||||||")
-    }
+    }; println!("{:?}", plat.board)
 }
 
