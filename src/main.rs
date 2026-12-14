@@ -1,12 +1,12 @@
 mod pieces;
 use pieces::correspondance;
-use pieces::{Couleur, SortePiece, Piece};
+use pieces::{Couleur, Piece, SortePiece};
 
 mod plateau;
 use plateau::Plateau;
-use plateau::{affichage};
+use plateau::affichage;
 
-mod mouvement; 
+mod mouvement;
 use mouvement::nombre_etats_possibles;
 
 fn main() {
