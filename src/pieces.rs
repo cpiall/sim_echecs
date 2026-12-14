@@ -33,7 +33,7 @@ pub fn correspondance (piece : Option<Piece>) -> &'static str {
         Some(Piece {couleur : Couleur::Noir, sorte : SortePiece::Tour}) => "TN", 
         Some(Piece {couleur : Couleur::Noir, sorte : SortePiece::Cavalier}) => "CN", 
         Some(Piece {couleur : Couleur::Noir, sorte : SortePiece::Fou}) => "FN", 
-        Some(Piece {couleur : Couleur::Noir, sorte : SortePiece::Pion}) => "PB",
+        Some(Piece {couleur : Couleur::Noir, sorte : SortePiece::Pion}) => "PN",
         None => "  ", 
     }
 }
